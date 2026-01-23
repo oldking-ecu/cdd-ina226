@@ -1,25 +1,22 @@
 # cdd-ina226
+    主仓：https://gitee.com/oldking-ecu
+    镜像：https://github.com/oldking-ecu
 
 #### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+
+INA226是一款采样芯片，可以同时采样电流、电压、功率，内部集成硬件滤波器，支持配置不同滤波深度，采用I2C接口通讯，本项驱动支持多实例配置，可以同时配置多个芯片一起采样，支持分流器电阻配置，硬件滤波参数配置暂未开放，可以自行修改逻辑代码，或者联系我把滤波参数也开放出来支持配置。
 
 #### 软件架构
-软件架构说明
 
+详情见B站网址:
 
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
 
 #### 使用说明
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+#### 1.配置
+移植需要提供I2C接口驱动，建议和本仓库中module_i2c_gpio搭配使用更佳。还要配置芯片的地址(根据硬件A0电平等)、分流器的电阻值，具体可以参考user_demo中代码
+#### 2.使用
+初始化接口调用1次，然后周期调用main，比如5ms，采样的信息全部在Ina226_Info结构体中，直接读取即可。
 
 #### 参与贡献
 
@@ -29,11 +26,12 @@ Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN�
 4.  新建 Pull Request
 
 
-#### 特技
+#### 支持本项目
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+若这个项目帮到了你，不妨点个星标~，愿意的话也可以小额捐赠，感谢每一份认可~~
+
+
+#### 捐赠者致谢
+
+感谢以下朋友支持(按捐赠时间排序)
+1. XXX
