@@ -1,12 +1,12 @@
 /**
  * @file ina226_user.c
  * @author wwyyy (1046685883@qq.com)
- * @brief 
+ * @brief
  * @version 0.1
  * @date 2026-01-22
- * 
+ *
  * @copyright Copyright (c) 2015-2026 oldking-ecu, All rights reserved
- * 
+ *
  */
 #include "ina226_user.h"
 #include "i2c_gpio_user.h"
@@ -15,20 +15,20 @@
 
 /**
  * @brief ÊµÀýÅäÖÃ
- * 
+ *
  */
 static const Ina226_InsCfgType Ina226_InsCfg[] = {
 	{I2C_GPIO_INS_INA226, 0x80, 5000},
 };
 /**
  * @brief ÊµÀý×´Ì¬(¿ª±ÙRAM)
- * 
+ *
  */
 static Ina226_InsInfType Ina226_InsInf[ARRAY_SIZE(Ina226_InsCfg)];
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 void Ina226_UserInit(void)
 {

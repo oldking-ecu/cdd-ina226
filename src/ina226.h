@@ -1,12 +1,12 @@
 /**
  * @file ina226.h
  * @author wwyyy (1046685883@qq.com)
- * @brief 
+ * @brief
  * @version 0.1
  * @date 2026-01-22
- * 
+ *
  * @copyright Copyright (c) 2015-2026 oldking-ecu, All rights reserved
- * 
+ *
  */
 #ifndef OK_INA226_H__
 #define OK_INA226_H__
@@ -14,7 +14,7 @@
 
 /**
  * @brief 实例配置
- * 
+ *
  */
 typedef struct {
 	uint8 I2cInsId;
@@ -24,7 +24,7 @@ typedef struct {
 
 /**
  * @brief 实例状态
- * 
+ *
  */
 typedef struct {
 	uint8 InitOk;
@@ -41,7 +41,7 @@ typedef struct {
 
 /**
  * @brief 公共配置
- * 
+ *
  */
 typedef struct {
 	const Ina226_InsCfgType *InsCfgPtr;
@@ -55,26 +55,26 @@ typedef struct {
 
 /**
  * @brief 全局状态
- * 
+ *
  */
 typedef struct {
 #ifdef MINIMUM_RAM__
-	const Ina226__CfgType *CfgPtr;
+	const Ina226_CfgType *CfgPtr;
 #else
 	const Ina226_CfgType Config;
-	uint8 GlobalOk;
 #endif
+	uint8 GlobalOk;
 } Ina226_InfType;
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 extern Ina226_InfType Ina226_Info;
 
 /**
  * @brief 对外声明
- * 
+ *
  */
 void Ina226_Init(const Ina226_CfgType *cfgPtr);
 void Ina226_Main(void);

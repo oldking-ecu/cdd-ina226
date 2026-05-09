@@ -1,26 +1,26 @@
 /**
  * @file ina226.c
  * @author wwyyy (1046685883@qq.com)
- * @brief 
+ * @brief
  * @version 0.1
  * @date 2026-01-22
- * 
+ *
  * @copyright Copyright (c) 2015-2026 oldking-ecu, All rights reserved
- * 
+ *
  */
 #include "ina226.h"
 #include "public.h"
 #include "string.h"
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 Ina226_InfType Ina226_Info;
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 #ifdef MINIMUM_RAM__
 	#define Ina226Config      (Ina226_Info.CfgPtr)
@@ -33,8 +33,8 @@ Ina226_InfType Ina226_Info;
 #define Ina226InsInf(Member) ((Ina226Cfg(InsInfPtr) + ins)->Member)
 
 /**
- * @brief 
- * 
+ * @brief
+ *
  */
 typedef enum {
 	INA226_ADDR_CONFIG = 0x00,
@@ -50,12 +50,12 @@ typedef enum {
 } INA226_ADDR_ID;
 
 /**
- * @brief 
- * 
- * @param ins 
- * @param addr 
- * @param wdata 
- * @return uint8 
+ * @brief
+ *
+ * @param ins
+ * @param addr
+ * @param wdata
+ * @return uint8
  */
 static uint8 Ina226_Write(uint8 ins, uint8 addr, uint16 wdata)
 {
@@ -81,12 +81,12 @@ static uint8 Ina226_Write(uint8 ins, uint8 addr, uint16 wdata)
 }
 
 /**
- * @brief 
- * 
- * @param ins 
- * @param addr 
- * @param rdata 
- * @return uint8 
+ * @brief
+ *
+ * @param ins
+ * @param addr
+ * @param rdata
+ * @return uint8
  */
 static uint8 Ina226_Read(uint8 ins, uint8 addr, uint16 *rdata)
 {
@@ -112,12 +112,12 @@ static uint8 Ina226_Read(uint8 ins, uint8 addr, uint16 *rdata)
 }
 
 /**
- * @brief 
- * 
- * @param ins 
- * @param addr 
- * @param wdata 
- * @return uint8 
+ * @brief
+ *
+ * @param ins
+ * @param addr
+ * @param wdata
+ * @return uint8
  */
 static uint8 Ina226_WrAndRead(uint8 ins, uint8 addr, uint16 wdata)
 {
@@ -133,8 +133,8 @@ static uint8 Ina226_WrAndRead(uint8 ins, uint8 addr, uint16 wdata)
 
 /**
  * @brief 初始化
- * 
- * @param cfgPtr 
+ *
+ * @param cfgPtr
  */
 void Ina226_Init(const Ina226_CfgType *cfgPtr)
 {
@@ -155,12 +155,12 @@ void Ina226_Init(const Ina226_CfgType *cfgPtr)
 		if (Ina226_Write(ins, INA226_ADDR_CONFIG, 0x8000)) {
 			continue;
 		}
-		if (Ina226_Read(ins, INA226_ADDR_MAN_ID, &Ina226InsInf(MainId)) || Ina226InsInf(MainId) != 0x5449) {
-			continue;
-		}
 		if (Ina226_Read(ins, INA226_ADDR_DIE_ID, &Ina226InsInf(DieId)) || Ina226InsInf(DieId) != 0x2260) {
 			continue;
 		}
+		//		if (Ina226_Read(ins, INA226_ADDR_MAN_ID, &Ina226InsInf(MainId))/* || Ina226InsInf(MainId) != 0x5449*/) {
+		//			continue;
+		//		}
 		Ina226InsInf(ExpectMaxCur) = 81920 * 1000 / Ina226InsCfg(ShuntRes);
 		/* CAL = 0.00512/(Current_LSB*R)
 			Current_LSB = ExpectMaxCur/32768
@@ -169,12 +169,8 @@ void Ina226_Init(const Ina226_CfgType *cfgPtr)
 			continue;
 		}
 		// 转换时间=(VBUSCT+VSHCT)*AVG
-		if (Ina226_WrAndRead(ins, INA226_ADDR_CONFIG,\
-												  (uint16)0x7/*Shunt and Bus, Continuous*/ << 0\
-												| (uint16)0x4/*VSHCT=1.1ms*/ << 3\
-												| (uint16)0x4/*VBUSCT=1.1ms*/ << 6\
-												| (uint16)0x1/*AVG=1*/ << 9\
-												| (uint16)0x1/*FIX=1*/ << 14)) {
+		if (Ina226_WrAndRead(ins, INA226_ADDR_CONFIG,
+							 (uint16)0x7 /*Shunt and Bus, Continuous*/ << 0 | (uint16)0x4 /*VSHCT=1.1ms*/ << 3 | (uint16)0x4 /*VBUSCT=1.1ms*/ << 6 | (uint16)0x1 /*AVG=1*/ << 9 | (uint16)0x1 /*FIX=1*/ << 14)) {
 			continue;
 		}
 		Ina226InsInf(InitOk) = TRUE;
@@ -186,7 +182,7 @@ void Ina226_Init(const Ina226_CfgType *cfgPtr)
 
 /**
  * @brief 周期函数，回读芯片中分流器两端原始电压(并计算出软件电流)、BUS电流、电压、功率
- * 
+ *
  */
 void Ina226_Main(void)
 {
@@ -218,12 +214,12 @@ void Ina226_Main(void)
 	}
 }
 
- /**
-  * @brief 返回某一实例的配置
-  * 
-  * @param ins 
-  * @return const Ina226_InsCfgType* 
-  */
+/**
+ * @brief 返回某一实例的配置
+ *
+ * @param ins
+ * @return const Ina226_InsCfgType*
+ */
 const Ina226_InsCfgType *Ina226_GetInsCfgPtr(uint8 ins)
 {
 	if (NULL == Ina226Cfg(InsCfgPtr) || ins > Ina226Cfg(InsNum))
@@ -231,12 +227,12 @@ const Ina226_InsCfgType *Ina226_GetInsCfgPtr(uint8 ins)
 	return Ina226Cfg(InsCfgPtr) + ins;
 }
 
- /**
-  * @brief 返回某一实例的状态
-  * 
-  * @param ins 
-  * @return Ina226_InsInfType* 
-  */
+/**
+ * @brief 返回某一实例的状态
+ *
+ * @param ins
+ * @return Ina226_InsInfType*
+ */
 Ina226_InsInfType *Ina226_GetInsInfPtr(uint8 ins)
 {
 	if (NULL == Ina226Cfg(InsInfPtr) || ins > Ina226Cfg(InsNum))
